@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_weather_daily
+    description: "日次気象データの staging。raw の型・列名を正規化したもの。1行 = 1都市 × 1日。"
+    columns:
+      - name: city_code
+        description: "都市コード（気象庁の府県予報区コードに寄せた安定キー）"
+        tests:
+          - not_null
+      - name: city_name
+        description: "都市名"
+        tests:
+          - not_null
+      - name: observed_date
+        description: "観測日"
+        tests:
+          - not_null
+      - name: temperature_max_c
+        description: "日最高気温（℃）"
+      - name: temperature_min_c
+        description: "日最低気温（℃）"
+      - name: temperature_mean_c
+        description: "日平均気温（℃）"
+      - name: precipitation_mm
+        description: "日降水量（mm）"
+      - name: wind_speed_max_kmh
+        description: "日最大風速（km/h）"
+

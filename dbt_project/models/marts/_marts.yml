@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: mart_weather_monthly
+    description: "都市×年月の気象サマリ。1行 = 1都市 × 1年月。"
+    columns:
+      - name: city_code
+        description: "都市コード"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["016000", "130000", "230000", "270000", "400000"]
+      - name: observed_year
+        description: "年"
+        tests:
+          - not_null
+      - name: observed_month
+        description: "月（1-12）"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      - name: days_in_month
+        description: "その月のデータ日数（欠損チェックの目安）"
+
+  - name: mart_weather_yearly
+    description: "都市×年の気象サマリ。1行 = 1都市 × 1年。"
+    columns:
+      - name: city_code
+        description: "都市コード"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["016000", "130000", "230000", "270000", "400000"]
+      - name: observed_year
+        description: "年"
+        tests:
+          - not_null

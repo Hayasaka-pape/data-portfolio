@@ -1,0 +1,19 @@
+# dbt プロファイル。
+# - dev ターゲット: ローカル検証用に DuckDB（ファイルDB）を使う。
+# - bigquery ターゲット: 本番想定。プロジェクト側のモデルSQLは
+#   アダプタ非依存に書いてあるため、ターゲットを切り替えるだけで動く設計。
+#   接続には GOOGLE_APPLICATION_CREDENTIALS 等の認証設定が別途必要。
+weather_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../data/warehouse.duckdb"
+      threads: 4
+    bigquery:
+      type: bigquery
+      method: oauth
+      project: "your-gcp-project-id" # 要差し替え
+      dataset: "weather_analytics"
+      location: "asia-northeast1"
+      threads: 4
